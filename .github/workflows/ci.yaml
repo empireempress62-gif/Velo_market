@@ -1,0 +1,29 @@
+name: VeloMarket CI Pipeline
+
+on:
+  push:
+    branches:
+      - feature/ci-pipeline
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+
+      - name: Display welcome message
+        run: echo "Welcome to VeloMarket CI"
+
+      - name: Check current directory
+        run: pwd
+
+      - name: List application files
+        run: ls -la
+
+      - name: Check Docker version
+        run: docker --version
