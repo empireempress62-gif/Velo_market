@@ -16,19 +16,27 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v6
 
-      - name: Display welcome message
-        run: echo "Welcome to VeloMarket CI"
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
 
-      - name: Check current directory
-        run: pwd
+      - name: Check Node.js and npm versions
+        run: |
+          node --version
+          npm --version
 
-      - name: List application files
-        run: ls -la
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check JavaScript syntax
+        run: node --check server.js
+
+      - name: Run automated tests
+        run: npm test
 
       - name: Check Docker version
         run: docker --version
-      - name: Verify successful execution
-        run: exit 0
 
       - name: Final verification
-        run: echo "Everything passed"
+        run: echo "All CI checks passed"

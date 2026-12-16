@@ -4,7 +4,8 @@
   "description": "Dynamic bike sales website deployed with Docker.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "license": "MIT"
 }
