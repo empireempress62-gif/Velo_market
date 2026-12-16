@@ -40,9 +40,16 @@ jobs:
             velomarket:${{ github.sha }}
 
           curl --fail --retry 10 \
-            --retry-connrefused --retry-delay 2 \
+            --retry-all-errors \
+            --retry-delay 2 \
             --max-time 10 \
-            http://localhost:8080/api/bikes
+            http://127.0.0.1:8080/api/bikes
+
+      - name: Display container logs on failure
+        if: failure()
+        run: |
+          docker ps -a
+          docker logs velomarket-test || true
 
       - name: Login to Docker Hub
         env:
