@@ -1,3 +1,4 @@
+
 name: VeloMarket CI Pipeline
 
 on:
@@ -10,6 +11,7 @@ permissions:
 
 jobs:
   build:
+    name: Build, Test and Publish
     runs-on: ubuntu-latest
 
     steps:
@@ -77,3 +79,22 @@ jobs:
         run: |
           docker rm -f velomarket-test || true
           docker logout
+
+  deploy:
+    name: Deploy to Development
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Identify deployment image
+        run: |
+          echo "Image: empireempress/velomarket:${{ github.sha }}"
+
+      - name: Simulate server connection
+        run: echo "Preparing connection to development server"
+
+      - name: Simulate deployment
+        run: echo "Preparing to deploy VeloMarket"
+
+      - name: Simulate health verification
+        run: echo "Deployment simulation completed"
