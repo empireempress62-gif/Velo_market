@@ -1,4 +1,38 @@
-node_modules
-npm-debug.log
+
+# Git repository and CI configuration
 .git
+.github
+.gitignore
+
+# Node.js dependencies
+node_modules/
+npm-debug.log
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# SSH keys and credentials
+.ssh/
+**/.ssh/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/id_ed25519
+**/id_rsa
+**/velomarket_deploy
+
+# Application logs
+**/*.log
+logs/
+
+# Tests and coverage
+tests/
+coverage/
+
+# Operating system files
 .DS_Store
+Thumbs.db
